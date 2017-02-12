@@ -35,9 +35,12 @@ All tournaments names are links.
 1. User chooses number of teams to allow
 
 ### User enters scoring criteria for the tournament
-** Wrapping of SQL in “syntactic sugar” is advanced feature #1
+
+** Wrapping of SQL in “syntactic sugar” is advanced feature #1**
+
 1. Boils down to defining how to calculate 1 “standardized point” for each participating sport
 1. Example: .5 of Style Points for Gymnastics, .25 Touchdowns for Football)
+
 ** “Weekly Percentages above Norm” is a data point we can synthesize as advanced feature #2**
 
 ## F. 1 tab for each tournament they created
