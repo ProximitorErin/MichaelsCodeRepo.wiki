@@ -3,7 +3,7 @@
 1. User can also click a link to create an account by specifying a username and password
 1. Once logged in, the users sees...
 
-## A. Tab for the active tournaments of which they are the creators
+## A. 1 tab for each active tournaments of which they are a participant
 1. Information about the performance of each of their athletes in this tournament - aggregate and weekly
 2. Information about how the various teams participating are ranked (including their own team's placement)
 
@@ -39,8 +39,10 @@ All tournaments names are links.
 1. Example: .5 of Style Points for Gymnastics, .25 Touchdowns for Football)
 1. ** “Weekly Percentages above Norm” is a data point we can synthesize as advanced feature #2**
 
+## F. 1 tab for each tournament they created
+1. Link to advance the week
 
-## F. Link to logout
+## G. Link to logout
 
 
 
