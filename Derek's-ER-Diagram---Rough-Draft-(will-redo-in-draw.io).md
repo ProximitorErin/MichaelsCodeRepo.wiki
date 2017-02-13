@@ -1,1 +1,1 @@
-TBD
+![Derek's ER diagram](https://github.com/ProximitorErin/MichaelsCodeRepo/blob/master/ER-Derek.jpg)
