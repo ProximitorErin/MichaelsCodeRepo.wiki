@@ -4,7 +4,7 @@ https://join.skype.com/Dd5y3bjlidgT
 
 # CS411 Links
 
-https://wiki.illinois.edu/wiki/display/cs411sp17/The+Michaels
+[The Michaels](https://wiki.illinois.edu/wiki/display/cs411sp17/The+Michaels)
 
 # Tutorials
 
