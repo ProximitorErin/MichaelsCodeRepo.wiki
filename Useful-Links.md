@@ -1,6 +1,6 @@
 # Skype Link
 
-https://slack-redir.net/link?url=https%3A%2F%2Fjoin.skype.com%2FDd5y3bjlidgT&v=3
+https://join.skype.com/Dd5y3bjlidgT
 
 # Tutorials
 
