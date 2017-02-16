@@ -15,4 +15,5 @@ https://join.skype.com/Dd5y3bjlidgT
 
 # Professional Sports
 
-http://suredbits.com/api/
+* http://suredbits.com/api/
+* [NFL Fantasy](http://www.nfl.com/fantasyfootball/help/nfl-scoringsettings#settings)
