@@ -4,7 +4,7 @@ Users(<u>Username</u>, Password, Email)
 
 Tournaments(<u>ID</u>, Name, StartDate, EndDate, TeamSize, TeamCount, Administrator)
 
-Teams(<u>Name</u>, Wins, Founder)
+Teams(<u>Name</u>, Wins, Founder, TournamentID)
 
 Athletes(<u>ID</u>, Name, Picture, Year/Class, Hometown, Sport, JerseyNumber)
 
