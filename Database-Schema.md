@@ -3,8 +3,12 @@
 ```
 CREATE DATABASE fantasy_sports;
 USE fantasy_sports;
-CREATE TABLE users (username VARCHAR(16) NOT NULL PRIMARY KEY, password VARCHAR(16), email VARCHAR(64), isAdmin BOOL);
+CREATE TABLE users (username VARCHAR(16) NOT NULL PRIMARY KEY, password VARCHAR(16) NOT NULL, email VARCHAR(64) NOT NULL, isAdmin BOOL NOT NULL DEFAULT 0);
+CREATE TABLE athletes (id NOT NULL PRIMARY KEY AUTO INCREMENT, firstName VARCHAR(16), lastName VARCHAR(32), picture VARCHAR(128), hometown VARCHAR(128), yearClass INT, sport , jerseyNumber INT);
+CREATE TABLE sports (name VARCHAR(16) NOT NULL PRIMARY KEY, seasonStartDate DATE, seasonEndDate DATE);
+
 INSERT INTO users (username, password, email, isAdmin) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu', 1), ('gryk2', 'gryk2', 'gryk2@illinois.edu', 0), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu', 1), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu', 0);
+
 ```
 
 # From The Michaels course wiki, 2/26/17
