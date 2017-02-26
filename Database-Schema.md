@@ -7,7 +7,7 @@ CREATE TABLE users (username VARCHAR(16) NOT NULL PRIMARY KEY, password VARCHAR(
 CREATE TABLE athletes (id NOT NULL PRIMARY KEY AUTO INCREMENT, firstName VARCHAR(16), lastName VARCHAR(32), picture VARCHAR(128), hometown VARCHAR(128), yearClass INT, sport , jerseyNumber INT);
 CREATE TABLE sports (name VARCHAR(16) NOT NULL PRIMARY KEY, seasonStartDate DATE, seasonEndDate DATE);
 
-INSERT INTO users (username, password, email, isAdmin) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu', 1), ('gryk2', 'gryk2', 'gryk2@illinois.edu', 0), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu', 1), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu', 0);
+INSERT INTO users (username, password, email) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu'), ('gryk2', 'gryk2', 'gryk2@illinois.edu'), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu'), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu');
 
 ```
 
