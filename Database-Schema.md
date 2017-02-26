@@ -71,11 +71,11 @@ CREATE TABLE Teams (
 
 # we have ID, do we need all the others in key?
 CREATE TABLE TeamRoster (
-	ID                   INT NOT NULL,
-	TeamName             VARCHAR(20) NOT NULL,
-	TournamentName       VARCHAR(20) NOT NULL,
+	athlete_ID           INT NOT NULL,
+	teamName             VARCHAR(20) NOT NULL,
+	tournamentName       VARCHAR(20) NOT NULL,
 	sport                VARCHAR(25) NOT NULL,
-	PRIMARY KEY (ID),
+	PRIMARY KEY (athlete_ID, teamName, tournamentName, sport),
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
 	FOREIGN KEY (sport) REFERENCES Sports(name)
 );
