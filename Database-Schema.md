@@ -1,8 +1,7 @@
 # MySQL for schema below:
 
 ```
-CREATE DATABASE fantasy_sports;
-USE fantasy_sports;
+USE michaelsdb;
 CREATE TABLE users (username VARCHAR(16) NOT NULL PRIMARY KEY, password VARCHAR(16) NOT NULL, email VARCHAR(64) NOT NULL, isAdmin BOOL NOT NULL DEFAULT 0);
 CREATE TABLE sports (name VARCHAR(16) NOT NULL PRIMARY KEY, seasonStartDate DATE, seasonEndDate DATE);
 CREATE TABLE athletes (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, firstName VARCHAR(16) NOT NULL, lastName VARCHAR(32) NOT NULL, picture VARCHAR(128), hometown VARCHAR(128), yearClass INT, sportName VARCHAR(16) NOT NULL, jerseyNumber INT, FOREIGN KEY (sportName) REFERENCES sports(name));
