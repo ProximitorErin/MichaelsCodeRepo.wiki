@@ -101,7 +101,7 @@ CREATE TABLE TournamentPerformanceScoring(
 	tournamentEnd        DATE NOT NULL,
 	statName             VARCHAR(32) NOT NULL,
 	statWeight           FLOAT NOT NULL DEFAULT 1.0,  # should weight be INT? (currently arbitrary default)
-	PRIMARY KEY (tournamentName, statName),
+	PRIMARY KEY (tournamentName, tournamentStart, tournamentEnd, statName),
 	CONSTRAINT fk_tournaments FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate),
 	FOREIGN KEY (statName) REFERENCES Stats(name)
 );
