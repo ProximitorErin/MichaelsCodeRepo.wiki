@@ -69,17 +69,15 @@ CREATE TABLE Teams (
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name)
 );
 
-
-
 # we have ID, do we need all the others in key?
 CREATE TABLE TeamRoster (
-	ID                   INT,
-	TeamName             VARCHAR(20),
-	TournamentName       VARCHAR(20),
-	TournamentStartDate  DATE,
-	TournamentEndDate    DATE,
-	Sport                VARCHAR(25),
-	PRIMARY KEY (ID, TeamName, TournamentName, TournamentStartDate, TournamentEndDate, Sport)
+	ID                   INT NOT NULL,
+	TeamName             VARCHAR(20) NOT NULL,
+	TournamentName       VARCHAR(20) NOT NULL,
+	sport                VARCHAR(25) NOT NULL,
+	PRIMARY KEY (ID),
+	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
+	FOREIGN KEY (sport) REFERENCES Sports(name)
 );
 
 # id for shorter key?
