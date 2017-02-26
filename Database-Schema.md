@@ -11,7 +11,7 @@ CREATE TABLE users (
 );
 
 CREATE TABLE sports (
-	name             VARCHAR(32) NOT NULL, //longest illini sport name: "Wheelchair basketball" so 32 char
+	name             VARCHAR(32) NOT NULL, #longest illini sport name: "Wheelchair basketball" so 32 char
 	seasonStartDate  DATE,
 	seasonEndDate    DATE,
 	PRIMARY KEY (name)
@@ -21,9 +21,9 @@ CREATE TABLE athletes (
 	id            INT NOT NULL AUTO_INCREMENT,
 	firstName     VARCHAR(16) NOT NULL,
 	lastName      VARCHAR(32) NOT NULL,
-	picture       VARCHAR(128),            //Assuming URL here
+	picture       VARCHAR(128),            #Assuming URL here
 	hometown      VARCHAR(128),
-	yearClass     VARCHAR(8),              //Used "Class" over "Year" to match illini listings; length 5 b/c "R-Fr."
+	yearClass     VARCHAR(8),              #Used "Class" over "Year" to match illini listings; length 5 b/c "R-Fr."
 	sportName     VARCHAR(32) NOT NULL,
 	jerseyNumber  INT,
 	PRIMARY KEY (id),
@@ -89,7 +89,7 @@ CREATE TABLE AthletePerformanceInEvent(
 	Date         DATE,
 	Time         TIME,
 	Place        VARCHAR(20),
-	ScoreMetric  INT               // ?
+	ScoreMetric  INT               # ?
 	PRIMARY KEY (AthleteID, AthleteName, Date, Time, Place),
 );
 
@@ -100,7 +100,7 @@ CREATE TABLE TournamentPerformanceScoring(
 	TournamentEndDate    DATE,
 	TournamentName       VARCHAR(20),
 	StatName             VARCHAR(20),
-	StatWeight           INT,             //?
+	StatWeight           INT,             # ?
 	PRIMARY KEY (TournamentStartDate, TournamentEndDate, TournamentName, StatName)
 );
 
