@@ -55,8 +55,8 @@ CREATE TABLE Tournaments (
 	teamSize   INT NOT NULL DEFAULT 10, #default to 10 athletes on a team
 	teamCount  INT NOT NULL DEFAULT 10, #default to 10 teams in a tournament
 	adminName  VARCHAR(16) NOT NULL,
-	PRIMARY KEY (Name, StartDate, EndDate),
-	FOREIGN KEY (AdminName) REFERENCES Users(name)
+	PRIMARY KEY (name, startDate, endDate),
+	FOREIGN KEY (adminName) REFERENCES Users(name)
 );
 
 CREATE TABLE Teams (
@@ -71,13 +71,13 @@ CREATE TABLE Teams (
 );
 
 CREATE TABLE TeamRoster (
-	athlete_ID           INT NOT NULL,
+	athleteID           INT NOT NULL,
 	teamName             VARCHAR(32) NOT NULL,
 	tournamentName       VARCHAR(32) NOT NULL,
 	tournamentStart      DATE NOT NULL,
 	tournamentEnd        DATE NOT NULL,
-	PRIMARY KEY (athlete_ID, teamName, tournamentName),
-	FOREIGN KEY (athlete_ID) REFERENCES Athletes(id),
+	PRIMARY KEY (athleteID, teamName, tournamentName),
+	FOREIGN KEY (athleteID) REFERENCES Athletes(id),
 	CONSTRAINT fk_tournaments FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate)
 );
 
@@ -113,7 +113,7 @@ INSERT INTO Events (name, date, time, place) VALUES ('game1','27/2/17','14:00:00
 INSERT INTO Stats (name, sportName) VALUES ('rebounds', 'bb'),('field goals','bb');
 INSERT INTO Tournaments (name, startDate, endDate, adminName) VALUES ('WinnerTakeAll','17/2/28','17/3/6','gryk2');
 INSERT INTO Teams (name, username, tournamentName, tournamentStart, tournamentEnd) VALUES ('MichaelsBest','gryk2', 'WinnerTakeAll','17/2/28','17/3/6');
-INSERT INTO TeamRoster (athlete_ID, teamName, tournamentName, tournamentStart, tournamentEnd) VALUES (1,'MichaelsBest','WinnerTakeAll','17/2/28','17/3/6'); #why is sport in here?
+INSERT INTO TeamRoster (athleteID, teamName, tournamentName, tournamentStart, tournamentEnd) VALUES (1,'MichaelsBest','WinnerTakeAll','17/2/28','17/3/6'); #why is sport in here?
 INSERT INTO AthletePerformanceInEvent (athleteID, eventName, date, time, place, scoreMetric, statName) VALUES (1, 'game1', '27/2/17','14:00:00','State Farm Arena', 30, 'field goals'); #Need FK to stats?
 INSERT INTO TournamentPerformanceScoring (tournamentName, tournamentStart, tournamentEnd, statName, statWeight) VALUES ('WinnerTakeAll','17/2/28','17/3/6' 'field goals', 3); 
 ```
