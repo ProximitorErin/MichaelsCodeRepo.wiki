@@ -12,8 +12,8 @@ CREATE TABLE Users (
 
 CREATE TABLE Sports (
 	name             VARCHAR(32) NOT NULL, #longest illini sport name: "Wheelchair basketball" so 32 char
-	seasonStartDate  DATE,
-	seasonEndDate    DATE,
+	seasonStartDate  DATE NOT NULL,
+	seasonEndDate    DATE NOT NULL,
 	PRIMARY KEY (name)
 );
 
@@ -41,18 +41,18 @@ CREATE TABLE Events (
 CREATE TABLE Stats (
 	name       VARCHAR(32) NOT NULL,
 	role       VARCHAR(32), 
-	sportName  VARCHAR(32),
+	sportName  VARCHAR(32) NOT NULL,
 	PRIMARY KEY (name), 
 	FOREIGN KEY (sportName) REFERENCES Sports(name)
  );
 
 CREATE TABLE Tournaments (
-	name       VARCHAR(32),
-	startDate  DATE,
-	endDate    DATE,
-	teamSize   INT,
-	teamCount  INT,
-	adminName   VARCHAR(16),
+	name       VARCHAR(32) NOT NULL,
+	startDate  DATE NOT NULL,
+	endDate    DATE NOT NULL,
+	teamSize   INT NOT NULL DEFAULT 10,
+	teamCount  INT NOT NULL DEFAULT 10,
+	adminName  VARCHAR(16) NOT NULL,
 	PRIMARY KEY (Name, StartDate, EndDate),
 	FOREIGN KEY (AdminName) REFERENCES Users(name)
 );
