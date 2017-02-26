@@ -10,12 +10,12 @@ CREATE TABLE Stats (name VARCHAR(32) NOT NULL PRIMARY KEY, role VARCHAR(32), spo
 CREATE TABLE Teams (name VARCHAR(128) NOT NULL, wins INT DEFAULT 0, username VARCHAR(16) NOT NULL, tournamentStartDate DATE NOT NULL, tournamentEndDate DATE NOT NULL, tournamentName VARCHAR(128) NOT NULL, CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName));
 //we have ID, do we need all the others in key?
 CREATE TABLE TeamRoster (
-	ID                   INT
-	TeamName             VARCHAR(20)
-	TournamentName       VARCHAR(20)
-	TournamentStartDate  DATE
-	TournamentEndDate    DATE
-	Sport                VARCHAR(25)
+	ID                   INT,
+	TeamName             VARCHAR(20),
+	TournamentName       VARCHAR(20),
+	TournamentStartDate  DATE,
+	TournamentEndDate    DATE,
+	Sport                VARCHAR(25),
 	PRIMARY KEY (ID, TeamName, TournamentName, TournamentStartDate, TournamentEndDate, Sport)
 );
 
