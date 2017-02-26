@@ -50,8 +50,8 @@ CREATE TABLE Tournaments (
 	name       VARCHAR(32) NOT NULL,
 	startDate  DATE NOT NULL,
 	endDate    DATE NOT NULL,
-	teamSize   INT NOT NULL DEFAULT 10,
-	teamCount  INT NOT NULL DEFAULT 10,
+	teamSize   INT NOT NULL DEFAULT 10, #default to 10 athletes on a team
+	teamCount  INT NOT NULL DEFAULT 10, #default to 10 teams in a tournament
 	adminName  VARCHAR(16) NOT NULL,
 	PRIMARY KEY (Name, StartDate, EndDate),
 	FOREIGN KEY (AdminName) REFERENCES Users(name)
