@@ -110,44 +110,36 @@ INSERT INTO AthletePerformanceInEvent (athleteID, eventName, date, time, place, 
 INSERT INTO TournamentPerformanceScoring (tournamentName, statName, statWeight) VALUES ('WinnerTakeAll', 'field goals', 3); 
 ```
 
-# From The Michaels course wiki, 2/26/17
+# Adapted From The Michaels course wiki, 2/26/17
 
-Sports(Name, SeasonStartDate, SeasonEndDate)
+Sports(<U>Name</U>, SeasonStartDate, SeasonEndDate)
 
-            Name → SeasonStartDate, SeasonEndDate
+Event(<U>Name, Date, Time, Place</U>)
 
-Event(Name, Date, Time, Place)
+Stat(<U>Name</U>, Role, SportName)
 
-Stat(Name, Role, SportName)
+Athletes(<U>ID</U>, Hometown, Name, Picture, Year/Class, Sport, JerseyNumber)
 
-            Name, SportName → Role
+Teams(<U>Name</U>,  Wins, <U>Username</U>, <U>TournamentName</U> )
 
-Athletes(ID, Hometown, Name, Picture, Year/Class, Sport, JerseyNumber)
+**Removed tournament start and end as those are in tournaments table**
 
-            ID → Hometown, Name, Picture, Year/Class
+TeamRoster(<U>AthleteID, TeamName, TournamentName</U>, Sport)
 
-Teams(Name, Wins, Username, TournamentStartDate, TournamentEndDate, TournamentName)
+**clarified that ID was foreign key to athlete table.  Removed tournament start and end as those are in tournaments table**
 
-            Name, Username, TournamentStartDate, TournamentEndDate, TournamentName → Wins
+Tournaments(<U>Name, StartDate, EndDate</U>, TeamSize, TeamCount, Username)
 
-TeamRoster(ID, TeamName, TournamentName, TournamentStartDate, TournamentEndDate, Sport)
+Users(<U>Username</U>, Password, Email, isAdmin)
 
-Tournaments(Name, StartDate, EndDate, TeamSize, TeamCount, Username)
+AthletePerformanceInEvent(<U>AthleteID, EventName, Date, Time, Place</U>, ScoreMetric, StatName)
 
-            Name, StartDate, EndDate → TeamSize, TeamCount, Username
+**<color='red'>clarified that Name was not AthleteName but rather EventName as part of Event primary key.
+Added statname to performance.</color>**
 
-Users(Username, Password, Email, isAdmin)
+TournamentPerformanceScoring(<U>TournamentName, StatName</U>, StatWeight)
 
-            Username → Password, Email, isAdmin
-
-AthletePerformanceInEvent(AthleteID, AthleteName, Date, Time, Place, ScoreMetric)
-
-            AthleteID, AthleteName, Date, Time, Place → ScoreMetric
-
-TournamentPerformanceScoring(TournamentStartDate,TournamentEndDate,TournamentName,StatName,StatWeight)
-
-            TournamentStartDate,TournamentEndDate,TournamentName,StatName → StatWeight
-
+**removed Tournament dates as those are captured in tournament table**
 
 # Gryk Proposal
 
