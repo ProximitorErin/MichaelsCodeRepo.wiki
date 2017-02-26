@@ -21,13 +21,13 @@ CREATE TABLE TeamRoster (
 
 //ID for shorter key?
 CREATE TABLE Tournaments (
-	Name       VARCHAR(20)
-	StartDate  DATE
-	EndDate    DATE
-	TeamSize   INT
-	TeamCount  INT
-	Username   VARCHAR(16)
-	PRIMARY KEY (Name, StartDate, EndDate)
+	Name       VARCHAR(20),
+	StartDate  DATE,
+	EndDate    DATE,
+	TeamSize   INT,
+	TeamCount  INT,
+	Username   VARCHAR(16),
+	PRIMARY KEY (Name, StartDate, EndDate),
         FOREIGN KEY (Username) REFERENCES Users(Name)
 );
 
