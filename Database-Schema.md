@@ -21,15 +21,16 @@ CREATE TABLE athletes (
 	id            INT NOT NULL AUTO_INCREMENT,
 	firstName     VARCHAR(16) NOT NULL,
 	lastName      VARCHAR(32) NOT NULL,
-	picture       VARCHAR(128),
+	picture       VARCHAR(128),            //Assuming URL here
 	hometown      VARCHAR(128),
-	yearClass     VARCHAR(8),
+	yearClass     VARCHAR(8),              //Used "Class" over "Year" to match illini listings; length 5 b/c "R-Fr."
 	sportName     VARCHAR(32) NOT NULL,
 	jerseyNumber  INT,
 	PRIMARY KEY (id),
 	FOREIGN KEY (sportName) REFERENCES sports(name)
 );
 
+//are we adding id so we don't need such a long key?
 CREATE TABLE events (
 	name   VARCHAR(32) NOT NULL,
 	date   DATE NOT NULL,
@@ -46,6 +47,7 @@ CREATE TABLE stats (
 	FOREIGN KEY (sportName) REFERENCES sports(name)
  );
 
+//probably want id so we don't need such a long key
 CREATE TABLE Teams (
 	name                 VARCHAR(128) NOT NULL, 
 	wins                 INT DEFAULT 0, 
@@ -68,7 +70,6 @@ CREATE TABLE Tournaments (
 	FOREIGN KEY (Username) REFERENCES Users(name)
 );
 
-CREATE TABLE Teams (name VARCHAR(128) NOT NULL, wins INT DEFAULT 0, username VARCHAR(16) NOT NULL, tournamentStartDate DATE NOT NULL, tournamentEndDate DATE NOT NULL, tournamentName VARCHAR(128) NOT NULL, CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName) );
 //we have ID, do we need all the others in key?
 CREATE TABLE TeamRoster (
 	ID                   INT,
@@ -80,28 +81,26 @@ CREATE TABLE TeamRoster (
 	PRIMARY KEY (ID, TeamName, TournamentName, TournamentStartDate, TournamentEndDate, Sport)
 );
 
-
-
 //id for shorter key?
 //what should scoremetric be
 CREATE TABLE AthletePerformanceInEvent(
-	AthleteID    INT
-	AthleteName  VARCHAR(20)
-	Date         DATE
-	Time         TIME
-	Place        VARCHAR(20)
-	ScoreMetric  ?
-	PRIMARY KEY (AthleteID, AthleteName, Date, Time, Place)
+	AthleteID    INT,
+	AthleteName  VARCHAR(20),
+	Date         DATE,
+	Time         TIME,
+	Place        VARCHAR(20),
+	ScoreMetric  INT               // ?
+	PRIMARY KEY (AthleteID, AthleteName, Date, Time, Place),
 );
 
 //id for shorter key?
 //should weight be INT?
 CREATE TABLE TournamentPerformanceScoring(
-	TournamentStartDate  DATE
-	TournamentEndDate    DATE
-	TournamentName       VARCHAR(20)
-	StatName             VARCHAR(20)
-	StatWeight           INT?
+	TournamentStartDate  DATE,
+	TournamentEndDate    DATE,
+	TournamentName       VARCHAR(20),
+	StatName             VARCHAR(20),
+	StatWeight           INT,             //?
 	PRIMARY KEY (TournamentStartDate, TournamentEndDate, TournamentName, StatName)
 );
 
