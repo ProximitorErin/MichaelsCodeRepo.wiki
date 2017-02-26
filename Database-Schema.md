@@ -59,8 +59,6 @@ CREATE TABLE Tournaments (
 	FOREIGN KEY (AdminName) REFERENCES Users(name)
 );
 
-
-
 # probably want id so we don't need such a long key
 CREATE TABLE Teams (
 	name                 VARCHAR(128) NOT NULL, 
