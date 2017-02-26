@@ -47,17 +47,6 @@ CREATE TABLE stats (
 	FOREIGN KEY (sportName) REFERENCES sports(name)
  );
 
-# probably want id so we don't need such a long key
-CREATE TABLE Teams (
-	name                 VARCHAR(128) NOT NULL, 
-	wins                 INT DEFAULT 0, 
-	username             VARCHAR(16) NOT NULL, 
-	tournamentStartDate  DATE NOT NULL, 
-	tournamentEndDate    DATE NOT NULL, 
-	tournamentName       VARCHAR(128) NOT NULL, 
-	CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName)
-);
-
 # ID for shorter key?
 CREATE TABLE Tournaments (
 	Name       VARCHAR(20),
@@ -69,6 +58,20 @@ CREATE TABLE Tournaments (
 	PRIMARY KEY (Name, StartDate, EndDate),
 	FOREIGN KEY (Username) REFERENCES Users(name)
 );
+
+# probably want id so we don't need such a long key
+CREATE TABLE Teams (
+	name                 VARCHAR(128) NOT NULL, 
+	wins                 INT DEFAULT 0, 
+	username             VARCHAR(16) NOT NULL, 
+	tournamentStartDate  DATE NOT NULL, 
+	tournamentEndDate    DATE NOT NULL, 
+	tournamentName       VARCHAR(128) NOT NULL, 
+	CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentName),
+	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name)
+);
+
+
 
 # we have ID, do we need all the others in key?
 CREATE TABLE TeamRoster (
