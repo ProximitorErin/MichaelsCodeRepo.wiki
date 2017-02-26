@@ -59,7 +59,7 @@ CREATE TABLE Tournaments (
 
 CREATE TABLE Teams (
 	name                 VARCHAR(128) NOT NULL, 
-	wins                 INT DEFAULT 0, 
+	wins                 INT DEFAULT 0, #default to 0 wins
 	username             VARCHAR(16) NOT NULL, 
 	tournamentName       VARCHAR(128) NOT NULL, 
 	CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentName), #Assumption:No same team name in same tournament
@@ -75,15 +75,14 @@ CREATE TABLE TeamRoster (
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name)
 );
 
-# id for shorter key?
 CREATE TABLE AthletePerformanceInEvent(
-	athleteID    INT,  # Removed athlete name - in athlete table under ID
-	eventName    VARCHAR(32),
-	date         DATE,
-	time         TIME,
-	place        VARCHAR(32),
-	scoreMetric  INT,               # what should scoremetric be
-	statName    VARCHAR(32),
+	athleteID    INT NOT NULL,  # Removed athlete name - in athlete table under ID
+	eventName    VARCHAR(32) NOT NULL,
+	date         DATE NOT NULL,
+	time         TIME NOT NULL,
+	place        VARCHAR(32) NOT NULL,
+	scoreMetric  INT NOT NULL DEFAULT 1,               # what should scoremetric be (currently arbitrary default)
+	statName     VARCHAR(32) NOT NULL,
 	PRIMARY KEY (athleteID, eventName, date, time, place, statName),
 	FOREIGN KEY (athleteID) REFERENCES Athletes(ID),
 	FOREIGN KEY (eventName, date, time, place) REFERENCES Events(name, date, time, place),
@@ -92,9 +91,9 @@ CREATE TABLE AthletePerformanceInEvent(
 
 # id for shorter key?
 CREATE TABLE TournamentPerformanceScoring(
-	tournamentName       VARCHAR(32),
-	statName             VARCHAR(32),
-	statWeight           INT,            # should weight be INT?
+	tournamentName       VARCHAR(32) NOT NULL,
+	statName             VARCHAR(32) NOT NULL,
+	statWeight           INT NOT NULL DEFAULT 1,            # should weight be INT? (currently arbitrary default)
 	PRIMARY KEY (tournamentName, statName),
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
 	FOREIGN KEY (statName) REFERENCES Stats(name),
