@@ -81,7 +81,7 @@ CREATE TABLE AthletePerformanceInEvent(
 	date         DATE NOT NULL,
 	time         TIME NOT NULL,
 	place        VARCHAR(32) NOT NULL,
-	scoreMetric  INT NOT NULL DEFAULT 1,               # what should scoremetric be (currently arbitrary default)
+	scoreMetric  INT NOT NULL DEFAULT 1,  # what should scoremetric be (currently arbitrary default)
 	statName     VARCHAR(32) NOT NULL,
 	PRIMARY KEY (athleteID, eventName, date, time, place, statName),
 	FOREIGN KEY (athleteID) REFERENCES Athletes(ID),
@@ -93,7 +93,7 @@ CREATE TABLE AthletePerformanceInEvent(
 CREATE TABLE TournamentPerformanceScoring(
 	tournamentName       VARCHAR(32) NOT NULL,
 	statName             VARCHAR(32) NOT NULL,
-	statWeight           INT NOT NULL DEFAULT 1,            # should weight be INT? (currently arbitrary default)
+	statWeight           INT NOT NULL DEFAULT 1,  # should weight be INT? (currently arbitrary default)
 	PRIMARY KEY (tournamentName, statName),
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
 	FOREIGN KEY (statName) REFERENCES Stats(name)
