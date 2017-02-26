@@ -3,15 +3,15 @@
 ```
 USE michaelsdb;
 CREATE TABLE users (
-	username  VARCHAR(16) NOT NULL,
+	name  VARCHAR(16) NOT NULL,
 	password  VARCHAR(16) NOT NULL,
 	email     VARCHAR(64) NOT NULL,
 	isAdmin   BOOL NOT NULL DEFAULT 0,
-	PRIMARY KEY (username)
+	PRIMARY KEY (name)
 );
 
 CREATE TABLE sports (
-	name             VARCHAR(16) NOT NULL,
+	name             VARCHAR(32) NOT NULL, //longest illini sport name: "Wheelchair basketball" so 32 char
 	seasonStartDate  DATE,
 	seasonEndDate    DATE,
 	PRIMARY KEY (name)
@@ -24,7 +24,7 @@ CREATE TABLE athletes (
 	picture       VARCHAR(128),
 	hometown      VARCHAR(128),
 	yearClass     VARCHAR(8),
-	sportName     VARCHAR(16) NOT NULL,
+	sportName     VARCHAR(32) NOT NULL,
 	jerseyNumber  INT,
 	PRIMARY KEY (id),
 	FOREIGN KEY (sportName) REFERENCES sports(name)
@@ -65,7 +65,7 @@ CREATE TABLE Tournaments (
 	TeamCount  INT,
 	Username   VARCHAR(16),
 	PRIMARY KEY (Name, StartDate, EndDate),
-	FOREIGN KEY (Username) REFERENCES Users(userame)
+	FOREIGN KEY (Username) REFERENCES Users(name)
 );
 
 CREATE TABLE Teams (name VARCHAR(128) NOT NULL, wins INT DEFAULT 0, username VARCHAR(16) NOT NULL, tournamentStartDate DATE NOT NULL, tournamentEndDate DATE NOT NULL, tournamentName VARCHAR(128) NOT NULL, CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName) );
@@ -105,7 +105,7 @@ CREATE TABLE TournamentPerformanceScoring(
 	PRIMARY KEY (TournamentStartDate, TournamentEndDate, TournamentName, StatName)
 );
 
-INSERT INTO Users (username, password, email) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu'), ('gryk2', 'gryk2', 'gryk2@illinois.edu'), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu'), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu');
+INSERT INTO Users (name, password, email) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu'), ('gryk2', 'gryk2', 'gryk2@illinois.edu'), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu'), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu');
 INSERT INTO Sports (name, seasonStartDate, seasonEndDate) VALUES ('bb', '17/2/3', '17/3/24');
 INSERT INTO Athletes (firstName, lastName, sportName) VALUES ("Michael", "Jordan", "bb");
 INSERT INTO Events (name, date, time, place) VALUES ('game1','27/2/17','14:00:00','State Farm Arena');
