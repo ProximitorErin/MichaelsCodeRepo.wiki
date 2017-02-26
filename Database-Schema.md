@@ -67,7 +67,7 @@ CREATE TABLE Teams (
 	tournamentStart      DATE NOT NULL,
 	tournamentEnd        DATE NOT NULL,
 	CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentName), #Assumption:No same team name in same tournament
-	CONSTRAINT fk_tournaments FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate)
+	CONSTRAINT fk_tournaments_teams FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate)
 );
 
 CREATE TABLE TeamRoster (
@@ -78,7 +78,7 @@ CREATE TABLE TeamRoster (
 	tournamentEnd        DATE NOT NULL,
 	PRIMARY KEY (athleteID, teamName, tournamentName),
 	FOREIGN KEY (athleteID) REFERENCES Athletes(id),
-	CONSTRAINT fk_tournaments FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate)
+	CONSTRAINT fk_tournaments_roster FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate)
 );
 
 CREATE TABLE AthletePerformanceInEvent(
@@ -102,7 +102,7 @@ CREATE TABLE TournamentPerformanceScoring(
 	statName             VARCHAR(32) NOT NULL,
 	statWeight           FLOAT NOT NULL DEFAULT 1.0,  # should weight be INT? (currently arbitrary default)
 	PRIMARY KEY (tournamentName, tournamentStart, tournamentEnd, statName),
-	CONSTRAINT fk_tournaments FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate),
+	CONSTRAINT fk_tournaments_tps FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate),
 	FOREIGN KEY (statName) REFERENCES Stats(name)
 );
 
