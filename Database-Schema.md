@@ -28,7 +28,7 @@ CREATE TABLE Tournaments (
 	TeamCount  INT,
 	Username   VARCHAR(16),
 	PRIMARY KEY (Name, StartDate, EndDate),
-        FOREIGN KEY (Username) REFERENCES Users(userame)
+	FOREIGN KEY (Username) REFERENCES Users(userame)
 );
 
 //id for shorter key?
