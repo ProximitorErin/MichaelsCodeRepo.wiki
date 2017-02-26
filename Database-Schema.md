@@ -89,7 +89,6 @@ CREATE TABLE AthletePerformanceInEvent(
 	FOREIGN KEY (statName) REFERENCES Stats(name)
 );
 
-# id for shorter key?
 CREATE TABLE TournamentPerformanceScoring(
 	tournamentName       VARCHAR(32) NOT NULL,
 	statName             VARCHAR(32) NOT NULL,
