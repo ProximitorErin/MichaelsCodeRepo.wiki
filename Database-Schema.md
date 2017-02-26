@@ -49,15 +49,17 @@ CREATE TABLE stats (
 
 # ID for shorter key?
 CREATE TABLE Tournaments (
-	Name       VARCHAR(20),
-	StartDate  DATE,
-	EndDate    DATE,
-	TeamSize   INT,
-	TeamCount  INT,
-	Username   VARCHAR(16),
+	name       VARCHAR(20),
+	startDate  DATE,
+	endDate    DATE,
+	teamSize   INT,
+	teamCount  INT,
+	adminName   VARCHAR(16),
 	PRIMARY KEY (Name, StartDate, EndDate),
-	FOREIGN KEY (Username) REFERENCES Users(name)
+	FOREIGN KEY (AdminName) REFERENCES Users(name)
 );
+
+
 
 # probably want id so we don't need such a long key
 CREATE TABLE Teams (
@@ -112,8 +114,8 @@ INSERT INTO Sports (name, seasonStartDate, seasonEndDate) VALUES ('bb', '17/2/3'
 INSERT INTO Athletes (firstName, lastName, sportName) VALUES ("Michael", "Jordan", "bb");
 INSERT INTO Events (name, date, time, place) VALUES ('game1','27/2/17','14:00:00','State Farm Arena');
 INSERT INTO Stats (name, sportName) VALUES ('rebounds', 'bb'),('field goals','bb');
-INSERT INTO Tournaments (name, startDate, endDate, username) VALUES ('WinnerTakeAll',startDate
-INSERT INTO Teams (name, username, tournamentStartDate, tournamentEndDate, tournamentName) VALUES ('MichaelsBest','gryk2','17/2/28','17/3/6','WinnerTakeAll');
+INSERT INTO Tournaments (name, startDate, endDate, adminName) VALUES ('WinnerTakeAll','17/2/28','17/3/6','gryk2');
+INSERT INTO Teams (name, username, tournamentName) VALUES ('MichaelsBest','gryk2', 'WinnerTakeAll');
 ```
 
 # From The Michaels course wiki, 2/26/17
