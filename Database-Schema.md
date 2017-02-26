@@ -7,17 +7,6 @@ CREATE TABLE Sports (name VARCHAR(16) NOT NULL PRIMARY KEY, seasonStartDate DATE
 CREATE TABLE Athletes (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, firstName VARCHAR(16) NOT NULL, lastName VARCHAR(32) NOT NULL, picture VARCHAR(128), hometown VARCHAR(128), yearClass VARCHAR(8), sportName VARCHAR(16) NOT NULL, jerseyNumber INT, FOREIGN KEY (sportName) REFERENCES sports(name));
 CREATE TABLE Events (name VARCHAR(32) NOT NULL, date DATE NOT NULL, time TIME NOT NULL, place VARCHAR(32) NOT NULL, CONSTRAINT pk_event PRIMARY KEY (name,date,time,place));
 CREATE TABLE Stats (name VARCHAR(32) NOT NULL PRIMARY KEY, role VARCHAR(32), sportName VARCHAR(32), FOREIGN KEY (sportName) REFERENCES sports(name));
-CREATE TABLE Teams (name VARCHAR(128) NOT NULL, wins INT DEFAULT 0, username VARCHAR(16) NOT NULL, tournamentStartDate DATE NOT NULL, tournamentEndDate DATE NOT NULL, tournamentName VARCHAR(128) NOT NULL, CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName));
-//we have ID, do we need all the others in key?
-CREATE TABLE TeamRoster (
-	ID                   INT,
-	TeamName             VARCHAR(20),
-	TournamentName       VARCHAR(20),
-	TournamentStartDate  DATE,
-	TournamentEndDate    DATE,
-	Sport                VARCHAR(25),
-	PRIMARY KEY (ID, TeamName, TournamentName, TournamentStartDate, TournamentEndDate, Sport)
-);
 
 //ID for shorter key?
 CREATE TABLE Tournaments (
@@ -30,6 +19,20 @@ CREATE TABLE Tournaments (
 	PRIMARY KEY (Name, StartDate, EndDate),
 	FOREIGN KEY (Username) REFERENCES Users(userame)
 );
+
+CREATE TABLE Teams (name VARCHAR(128) NOT NULL, wins INT DEFAULT 0, username VARCHAR(16) NOT NULL, tournamentStartDate DATE NOT NULL, tournamentEndDate DATE NOT NULL, tournamentName VARCHAR(128) NOT NULL, CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName) );
+//we have ID, do we need all the others in key?
+CREATE TABLE TeamRoster (
+	ID                   INT,
+	TeamName             VARCHAR(20),
+	TournamentName       VARCHAR(20),
+	TournamentStartDate  DATE,
+	TournamentEndDate    DATE,
+	Sport                VARCHAR(25),
+	PRIMARY KEY (ID, TeamName, TournamentName, TournamentStartDate, TournamentEndDate, Sport)
+);
+
+
 
 //id for shorter key?
 //what should scoremetric be
@@ -59,8 +62,8 @@ INSERT INTO Sports (name, seasonStartDate, seasonEndDate) VALUES ('bb', '17/2/3'
 INSERT INTO Athletes (firstName, lastName, sportName) VALUES ("Michael", "Jordan", "bb");
 INSERT INTO Events (name, date, time, place) VALUES ('game1','27/2/17','14:00:00','State Farm Arena');
 INSERT INTO Stats (name, sportName) VALUES ('rebounds', 'bb'),('field goals','bb');
+INSERT INTO Tournaments (name, startDate, endDate, username) VALUES ('WinnerTakeAll',startDate
 INSERT INTO Teams (name, username, tournamentStartDate, tournamentEndDate, tournamentName) VALUES ('MichaelsBest','gryk2','17/2/28','17/3/6','WinnerTakeAll');
-
 ```
 
 # From The Michaels course wiki, 2/26/17
