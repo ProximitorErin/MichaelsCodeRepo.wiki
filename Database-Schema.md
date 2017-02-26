@@ -89,7 +89,7 @@ CREATE TABLE AthletePerformanceInEvent(
 	Date         DATE,
 	Time         TIME,
 	Place        VARCHAR(20),
-	ScoreMetric  INT               # ?
+	ScoreMetric  INT,               # ?
 	PRIMARY KEY (AthleteID, AthleteName, Date, Time, Place),
 );
 
