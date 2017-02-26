@@ -71,8 +71,8 @@ CREATE TABLE TeamRoster (
 	teamName             VARCHAR(32) NOT NULL,
 	tournamentName       VARCHAR(32) NOT NULL,
 	PRIMARY KEY (athlete_ID, teamName, tournamentName),
-	FOREIGN KEY (athlete_ID) REFERENCES Athletes(id)
-	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
+	FOREIGN KEY (athlete_ID) REFERENCES Athletes(id),
+	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name)
 );
 
 # id for shorter key?
