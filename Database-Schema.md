@@ -95,12 +95,12 @@ CREATE TABLE AthletePerformanceInEvent(
 
 # id for shorter key?
 CREATE TABLE TournamentPerformanceScoring(
-	TournamentStartDate  DATE,
-	TournamentEndDate    DATE,
-	TournamentName       VARCHAR(20),
-	StatName             VARCHAR(20),
-	StatWeight           INT,            # should weight be INT?
-	PRIMARY KEY (TournamentStartDate, TournamentEndDate, TournamentName, StatName)
+	tournamentName       VARCHAR(20),
+	statName             VARCHAR(20),
+	statWeight           INT,            # should weight be INT?
+	PRIMARY KEY (tournamentName, statName),
+	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
+	FOREIGN KEY (statName) REFERENCES Stats(name),
 );
 
 INSERT INTO Users (name, password, email) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu'), ('gryk2', 'gryk2', 'gryk2@illinois.edu'), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu'), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu');
