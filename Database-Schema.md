@@ -49,7 +49,7 @@ CREATE TABLE stats (
 
 # ID for shorter key?
 CREATE TABLE Tournaments (
-	name       VARCHAR(20),
+	name       VARCHAR(32),
 	startDate  DATE,
 	endDate    DATE,
 	teamSize   INT,
@@ -72,9 +72,9 @@ CREATE TABLE Teams (
 # we have ID, do we need all the others in key?
 CREATE TABLE TeamRoster (
 	athlete_ID           INT NOT NULL,
-	teamName             VARCHAR(20) NOT NULL,
-	tournamentName       VARCHAR(20) NOT NULL,
-	sport                VARCHAR(25) NOT NULL,
+	teamName             VARCHAR(32) NOT NULL,
+	tournamentName       VARCHAR(32) NOT NULL,
+	sport                VARCHAR(32) NOT NULL,
 	PRIMARY KEY (athlete_ID, teamName, tournamentName, sport),
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
 	FOREIGN KEY (sport) REFERENCES Sports(name)
@@ -95,8 +95,8 @@ CREATE TABLE AthletePerformanceInEvent(
 
 # id for shorter key?
 CREATE TABLE TournamentPerformanceScoring(
-	tournamentName       VARCHAR(20),
-	statName             VARCHAR(20),
+	tournamentName       VARCHAR(32),
+	statName             VARCHAR(32),
 	statWeight           INT,            # should weight be INT?
 	PRIMARY KEY (tournamentName, statName),
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
