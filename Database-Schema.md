@@ -96,7 +96,7 @@ CREATE TABLE TournamentPerformanceScoring(
 	statWeight           INT NOT NULL DEFAULT 1,            # should weight be INT? (currently arbitrary default)
 	PRIMARY KEY (tournamentName, statName),
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
-	FOREIGN KEY (statName) REFERENCES Stats(name),
+	FOREIGN KEY (statName) REFERENCES Stats(name)
 );
 
 INSERT INTO Users (name, password, email) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu'), ('gryk2', 'gryk2', 'gryk2@illinois.edu'), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu'), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu');
