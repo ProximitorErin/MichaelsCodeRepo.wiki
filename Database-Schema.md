@@ -9,6 +9,8 @@ CREATE TABLE athletes (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, firstName VAR
 
 
 INSERT INTO users (username, password, email) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu'), ('gryk2', 'gryk2', 'gryk2@illinois.edu'), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu'), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu');
+INSERT INTO sports (name, seasonStartDate, seasonEndDate) VALUES ('bb', '2/2/17', '3/3/17');
+INSERT INTO athletes (firstName, lastName, sportName) VALUES ("Michael", "Jordan", "bb");
 
 ```
 
