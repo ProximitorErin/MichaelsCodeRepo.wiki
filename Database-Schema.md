@@ -30,7 +30,7 @@ CREATE TABLE athletes (
 	FOREIGN KEY (sportName) REFERENCES sports(name)
 );
 
-//are we adding id so we don't need such a long key?
+# are we adding id so we don't need such a long key?
 CREATE TABLE events (
 	name   VARCHAR(32) NOT NULL,
 	date   DATE NOT NULL,
@@ -47,7 +47,7 @@ CREATE TABLE stats (
 	FOREIGN KEY (sportName) REFERENCES sports(name)
  );
 
-//probably want id so we don't need such a long key
+# probably want id so we don't need such a long key
 CREATE TABLE Teams (
 	name                 VARCHAR(128) NOT NULL, 
 	wins                 INT DEFAULT 0, 
@@ -58,7 +58,7 @@ CREATE TABLE Teams (
 	CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName)
 );
 
-//ID for shorter key?
+# ID for shorter key?
 CREATE TABLE Tournaments (
 	Name       VARCHAR(20),
 	StartDate  DATE,
@@ -70,7 +70,7 @@ CREATE TABLE Tournaments (
 	FOREIGN KEY (Username) REFERENCES Users(name)
 );
 
-//we have ID, do we need all the others in key?
+# we have ID, do we need all the others in key?
 CREATE TABLE TeamRoster (
 	ID                   INT,
 	TeamName             VARCHAR(20),
@@ -81,8 +81,8 @@ CREATE TABLE TeamRoster (
 	PRIMARY KEY (ID, TeamName, TournamentName, TournamentStartDate, TournamentEndDate, Sport)
 );
 
-//id for shorter key?
-//what should scoremetric be
+# id for shorter key?
+# what should scoremetric be
 CREATE TABLE AthletePerformanceInEvent(
 	AthleteID    INT,
 	AthleteName  VARCHAR(20),
@@ -93,8 +93,8 @@ CREATE TABLE AthletePerformanceInEvent(
 	PRIMARY KEY (AthleteID, AthleteName, Date, Time, Place),
 );
 
-//id for shorter key?
-//should weight be INT?
+# id for shorter key?
+# should weight be INT?
 CREATE TABLE TournamentPerformanceScoring(
 	TournamentStartDate  DATE,
 	TournamentEndDate    DATE,
