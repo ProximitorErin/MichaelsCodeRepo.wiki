@@ -27,7 +27,7 @@ CREATE TABLE Athletes (
 	sportName     VARCHAR(32) NOT NULL,
 	jerseyNumber  INT,
 	PRIMARY KEY (id),
-	FOREIGN KEY (sportName) REFERENCES sports(name)
+	FOREIGN KEY (sportName) REFERENCES Sports(name)
 );
 
 CREATE TABLE Events (
@@ -43,7 +43,7 @@ CREATE TABLE Stats (
 	role       VARCHAR(32), 
 	sportName  VARCHAR(32),
 	PRIMARY KEY (name), 
-	FOREIGN KEY (sportName) REFERENCES sports(name)
+	FOREIGN KEY (sportName) REFERENCES Sports(name)
  );
 
 CREATE TABLE Tournaments (
@@ -83,9 +83,11 @@ CREATE TABLE AthletePerformanceInEvent(
 	time         TIME,
 	place        VARCHAR(32),
 	scoreMetric  INT,               # what should scoremetric be
-	PRIMARY KEY (athleteID, eventName, date, time, place),
-	FOREIGN KEY (athleteID) REFERENCES athletes(ID),
-	FOREIGN KEY (eventName, date, time, place) REFERENCES events(name, date, time, place)
+	statName    VARCHAR(32),
+	PRIMARY KEY (athleteID, eventName, date, time, place, statName),
+	FOREIGN KEY (athleteID) REFERENCES Athletes(ID),
+	FOREIGN KEY (eventName, date, time, place) REFERENCES Events(name, date, time, place),
+	FOREIGN KEY (statName) REFERENCES Stats(name)
 );
 
 # id for shorter key?
