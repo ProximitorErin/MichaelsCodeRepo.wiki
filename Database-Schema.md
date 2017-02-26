@@ -66,8 +66,6 @@ CREATE TABLE Teams (
 	name                 VARCHAR(128) NOT NULL, 
 	wins                 INT DEFAULT 0, 
 	username             VARCHAR(16) NOT NULL, 
-	tournamentStartDate  DATE NOT NULL, 
-	tournamentEndDate    DATE NOT NULL, 
 	tournamentName       VARCHAR(128) NOT NULL, 
 	CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentName),
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name)
