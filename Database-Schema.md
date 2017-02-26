@@ -2,36 +2,35 @@
 
 ```
 USE michaelsdb;
-CREATE TABLE users (
-	name  VARCHAR(16) NOT NULL,
+CREATE TABLE Users (
+	name      VARCHAR(16) NOT NULL,
 	password  VARCHAR(16) NOT NULL,
 	email     VARCHAR(64) NOT NULL,
-	isAdmin   BOOL NOT NULL DEFAULT 0,
+	isAdmin   BOOL NOT NULL DEFAULT 0, #default to not admin
 	PRIMARY KEY (name)
 );
 
-CREATE TABLE sports (
+CREATE TABLE Sports (
 	name             VARCHAR(32) NOT NULL, #longest illini sport name: "Wheelchair basketball" so 32 char
 	seasonStartDate  DATE,
 	seasonEndDate    DATE,
 	PRIMARY KEY (name)
 );
 
-CREATE TABLE athletes (
+CREATE TABLE Athletes (
 	id            INT NOT NULL AUTO_INCREMENT,
 	firstName     VARCHAR(16) NOT NULL,
 	lastName      VARCHAR(32) NOT NULL,
 	picture       VARCHAR(128),            #Assuming URL here
 	hometown      VARCHAR(128),
-	yearClass     VARCHAR(8),              #Used "Class" over "Year" to match illini listings; length 5 b/c "R-Fr."
+	class         VARCHAR(8),              #Used "Class" over "Year" to match illini listings; length 8 b/c "R-Fr."
 	sportName     VARCHAR(32) NOT NULL,
 	jerseyNumber  INT,
 	PRIMARY KEY (id),
 	FOREIGN KEY (sportName) REFERENCES sports(name)
 );
 
-# are we adding id so we don't need such a long key?
-CREATE TABLE events (
+CREATE TABLE Events (
 	name   VARCHAR(32) NOT NULL,
 	date   DATE NOT NULL,
 	time   TIME NOT NULL,
@@ -39,7 +38,7 @@ CREATE TABLE events (
 	CONSTRAINT pk_event PRIMARY KEY (name,date,time,place)
 );
 
-CREATE TABLE stats (
+CREATE TABLE Stats (
 	name       VARCHAR(32) NOT NULL,
 	role       VARCHAR(32), 
 	sportName  VARCHAR(32),
@@ -47,7 +46,6 @@ CREATE TABLE stats (
 	FOREIGN KEY (sportName) REFERENCES sports(name)
  );
 
-# ID for shorter key?
 CREATE TABLE Tournaments (
 	name       VARCHAR(32),
 	startDate  DATE,
@@ -59,25 +57,22 @@ CREATE TABLE Tournaments (
 	FOREIGN KEY (AdminName) REFERENCES Users(name)
 );
 
-# probably want id so we don't need such a long key
 CREATE TABLE Teams (
 	name                 VARCHAR(128) NOT NULL, 
 	wins                 INT DEFAULT 0, 
 	username             VARCHAR(16) NOT NULL, 
 	tournamentName       VARCHAR(128) NOT NULL, 
-	CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentName),
+	CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentName), #Assumption:No same team name in same tournament
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name)
 );
 
-# we have ID, do we need all the others in key?
 CREATE TABLE TeamRoster (
 	athlete_ID           INT NOT NULL,
 	teamName             VARCHAR(32) NOT NULL,
 	tournamentName       VARCHAR(32) NOT NULL,
-	sport                VARCHAR(32) NOT NULL,
-	PRIMARY KEY (athlete_ID, teamName, tournamentName, sport),
+	PRIMARY KEY (athlete_ID, teamName, tournamentName),
+	FOREIGN KEY (athlete_ID) REFERENCES Athletes(id)
 	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
-	FOREIGN KEY (sport) REFERENCES Sports(name)
 );
 
 # id for shorter key?
