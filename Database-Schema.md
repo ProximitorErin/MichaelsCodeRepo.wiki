@@ -64,17 +64,21 @@ CREATE TABLE Teams (
 	wins                 INT DEFAULT 0, #default to 0 wins
 	username             VARCHAR(16) NOT NULL, 
 	tournamentName       VARCHAR(128) NOT NULL, 
+	tournamentStart      DATE NOT NULL,
+	tournamentEnd        DATE NOT NULL,
 	CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentName), #Assumption:No same team name in same tournament
-	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name)
+	CONSTRAINT fk_tournaments FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate)
 );
 
 CREATE TABLE TeamRoster (
 	athlete_ID           INT NOT NULL,
 	teamName             VARCHAR(32) NOT NULL,
 	tournamentName       VARCHAR(32) NOT NULL,
+	tournamentStart      DATE NOT NULL,
+	tournamentEnd        DATE NOT NULL,
 	PRIMARY KEY (athlete_ID, teamName, tournamentName),
 	FOREIGN KEY (athlete_ID) REFERENCES Athletes(id),
-	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name)
+	CONSTRAINT fk_tournaments FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate)
 );
 
 CREATE TABLE AthletePerformanceInEvent(
@@ -93,10 +97,12 @@ CREATE TABLE AthletePerformanceInEvent(
 
 CREATE TABLE TournamentPerformanceScoring(
 	tournamentName       VARCHAR(32) NOT NULL,
+	tournamentStart      DATE NOT NULL,
+	tournamentEnd        DATE NOT NULL,
 	statName             VARCHAR(32) NOT NULL,
 	statWeight           INT NOT NULL DEFAULT 1,  # should weight be INT? (currently arbitrary default)
 	PRIMARY KEY (tournamentName, statName),
-	FOREIGN KEY (tournamentName) REFERENCES Tournaments(name),
+	CONSTRAINT fk_tournaments FOREIGN KEY (tournamentName, tournamentStart, tournamentEnd) REFERENCES Tournaments(name, startDate, endDate),
 	FOREIGN KEY (statName) REFERENCES Stats(name)
 );
 
@@ -106,10 +112,10 @@ INSERT INTO Athletes (firstName, lastName, sportName) VALUES ("Michael", "Jordan
 INSERT INTO Events (name, date, time, place) VALUES ('game1','27/2/17','14:00:00','State Farm Arena');
 INSERT INTO Stats (name, sportName) VALUES ('rebounds', 'bb'),('field goals','bb');
 INSERT INTO Tournaments (name, startDate, endDate, adminName) VALUES ('WinnerTakeAll','17/2/28','17/3/6','gryk2');
-INSERT INTO Teams (name, username, tournamentName) VALUES ('MichaelsBest','gryk2', 'WinnerTakeAll');
-INSERT INTO TeamRoster (athlete_ID, teamName, tournamentName) VALUES (1,'MichaelsBest','WinnerTakeAll'); #why is sport in here?
+INSERT INTO Teams (name, username, tournamentName, tournamentStart, tournamentEnd) VALUES ('MichaelsBest','gryk2', 'WinnerTakeAll','17/2/28','17/3/6');
+INSERT INTO TeamRoster (athlete_ID, teamName, tournamentName, tournamentStart, tournamentEnd) VALUES (1,'MichaelsBest','WinnerTakeAll','17/2/28','17/3/6'); #why is sport in here?
 INSERT INTO AthletePerformanceInEvent (athleteID, eventName, date, time, place, scoreMetric, statName) VALUES (1, 'game1', '27/2/17','14:00:00','State Farm Arena', 30, 'field goals'); #Need FK to stats?
-INSERT INTO TournamentPerformanceScoring (tournamentName, statName, statWeight) VALUES ('WinnerTakeAll', 'field goals', 3); 
+INSERT INTO TournamentPerformanceScoring (tournamentName, tournamentStart, tournamentEnd, statName, statWeight) VALUES ('WinnerTakeAll','17/2/28','17/3/6' 'field goals', 3); 
 ```
 
 # Adapted From The Michaels course wiki, 2/26/17
