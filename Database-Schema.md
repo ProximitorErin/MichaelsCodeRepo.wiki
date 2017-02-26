@@ -83,13 +83,15 @@ CREATE TABLE TeamRoster (
 # id for shorter key?
 # what should scoremetric be
 CREATE TABLE AthletePerformanceInEvent(
-	AthleteID    INT,
-	AthleteName  VARCHAR(20),
-	Date         DATE,
-	Time         TIME,
-	Place        VARCHAR(20),
-	ScoreMetric  INT,               # ?
-	PRIMARY KEY (AthleteID, AthleteName, Date, Time, Place),
+	athleteID    INT,  # Removed athlete name - in athlete table under ID
+	eventName    VARCHAR(32),
+	date         DATE,
+	time         TIME,
+	place        VARCHAR(32),
+	scoreMetric  INT,               # ?
+	PRIMARY KEY (athleteID, eventName, date, time, place),
+	FOREIGN KEY (athleteID) REFERENCES athletes(ID),
+	FOREIGN KEY (eventName, date, time, place) REFERENCES events(name, date, time, place)
 );
 
 # id for shorter key?
