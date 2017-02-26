@@ -6,11 +6,12 @@ USE fantasy_sports;
 CREATE TABLE users (username VARCHAR(16) NOT NULL PRIMARY KEY, password VARCHAR(16) NOT NULL, email VARCHAR(64) NOT NULL, isAdmin BOOL NOT NULL DEFAULT 0);
 CREATE TABLE sports (name VARCHAR(16) NOT NULL PRIMARY KEY, seasonStartDate DATE, seasonEndDate DATE);
 CREATE TABLE athletes (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, firstName VARCHAR(16) NOT NULL, lastName VARCHAR(32) NOT NULL, picture VARCHAR(128), hometown VARCHAR(128), yearClass INT, sportName VARCHAR(16) NOT NULL, jerseyNumber INT, FOREIGN KEY (sportName) REFERENCES sports(name));
-
+CREATE TABLE events (name VARCHAR(32), date DATE, time TIME, place VARCHAR(32), CONSTRAINT pk_event PRIMARY KEY (name,date,time,place));
 
 INSERT INTO users (username, password, email) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu'), ('gryk2', 'gryk2', 'gryk2@illinois.edu'), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu'), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu');
-INSERT INTO sports (name, seasonStartDate, seasonEndDate) VALUES ('bb', '2/2/17', '3/3/17');
+INSERT INTO sports (name, seasonStartDate, seasonEndDate) VALUES ('bb', '17/2/3', '17/3/24');
 INSERT INTO athletes (firstName, lastName, sportName) VALUES ("Michael", "Jordan", "bb");
+INSERT INTO events (name, date, time, place) VALUES ('game1','27/2/17','14:00:00','State Farm Arena');
 
 ```
 
