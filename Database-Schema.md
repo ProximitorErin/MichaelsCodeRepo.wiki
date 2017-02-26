@@ -81,27 +81,25 @@ CREATE TABLE TeamRoster (
 );
 
 # id for shorter key?
-# what should scoremetric be
 CREATE TABLE AthletePerformanceInEvent(
 	athleteID    INT,  # Removed athlete name - in athlete table under ID
 	eventName    VARCHAR(32),
 	date         DATE,
 	time         TIME,
 	place        VARCHAR(32),
-	scoreMetric  INT,               # ?
+	scoreMetric  INT,               # what should scoremetric be
 	PRIMARY KEY (athleteID, eventName, date, time, place),
 	FOREIGN KEY (athleteID) REFERENCES athletes(ID),
 	FOREIGN KEY (eventName, date, time, place) REFERENCES events(name, date, time, place)
 );
 
 # id for shorter key?
-# should weight be INT?
 CREATE TABLE TournamentPerformanceScoring(
 	TournamentStartDate  DATE,
 	TournamentEndDate    DATE,
 	TournamentName       VARCHAR(20),
 	StatName             VARCHAR(20),
-	StatWeight           INT,             # ?
+	StatWeight           INT,            # should weight be INT?
 	PRIMARY KEY (TournamentStartDate, TournamentEndDate, TournamentName, StatName)
 );
 
