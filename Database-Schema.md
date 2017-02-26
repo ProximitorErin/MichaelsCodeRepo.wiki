@@ -1,3 +1,51 @@
+# MySQL for schema below:
+
+```
+CREATE DATABASE fantasy_sports;
+USE fantasy_sports;
+CREATE TABLE users (username VARCHAR(16) NOT NULL PRIMARY KEY, password VARCHAR(16), email VARCHAR(64), isAdmin BOOL);
+INSERT INTO users (username, password, email, isAdmin) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu', 1), ('gryk2', 'gryk2', 'gryk2@illinois.edu', 0), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu', 1), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu', 0);
+```
+
+# From The Michaels course wiki, 2/26/17
+
+Sports(Name, SeasonStartDate, SeasonEndDate)
+
+            Name → SeasonStartDate, SeasonEndDate
+
+Event(Name, Date, Time, Place)
+
+Stat(Name, Role, SportName)
+
+            Name, SportName → Role
+
+Athletes(ID, Hometown, Name, Picture, Year/Class, Sport, JerseyNumber)
+
+            ID → Hometown, Name, Picture, Year/Class
+
+Teams(Name, Wins, Username, TournamentStartDate, TournamentEndDate, TournamentName)
+
+            Name, Username, TournamentStartDate, TournamentEndDate, TournamentName → Wins
+
+TeamRoster(ID, TeamName, TournamentName, TournamentStartDate, TournamentEndDate, Sport)
+
+Tournaments(Name, StartDate, EndDate, TeamSize, TeamCount, Username)
+
+            Name, StartDate, EndDate → TeamSize, TeamCount, Username
+
+Users(Username, Password, Email, isAdmin)
+
+            Username → Password, Email, isAdmin
+
+AthletePerformanceInEvent(AthleteID, AthleteName, Date, Time, Place, ScoreMetric)
+
+            AthleteID, AthleteName, Date, Time, Place → ScoreMetric
+
+TournamentPerformanceScoring(TournamentStartDate,TournamentEndDate,TournamentName,StatName,StatWeight)
+
+            TournamentStartDate,TournamentEndDate,TournamentName,StatName → StatWeight
+
+
 # Gryk Proposal
 
 Users(<u>Username</u>, Password, Email)
