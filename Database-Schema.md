@@ -1,4 +1,6 @@
-# MySQL for schema below:
+# MySQL for schema below 
+
+(found at https://github.com/ProximitorErin/MichaelsCodeRepo/blob/master/scripts/installDB.sql)
 
 ```
 USE michaelsdb;
