@@ -2,12 +2,12 @@
 
 ```
 USE michaelsdb;
-CREATE TABLE users (username VARCHAR(16) NOT NULL PRIMARY KEY, password VARCHAR(16) NOT NULL, email VARCHAR(64) NOT NULL, isAdmin BOOL NOT NULL DEFAULT 0);
-CREATE TABLE sports (name VARCHAR(16) NOT NULL PRIMARY KEY, seasonStartDate DATE, seasonEndDate DATE);
-CREATE TABLE athletes (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, firstName VARCHAR(16) NOT NULL, lastName VARCHAR(32) NOT NULL, picture VARCHAR(128), hometown VARCHAR(128), yearClass VARCHAR(8), sportName VARCHAR(16) NOT NULL, jerseyNumber INT, FOREIGN KEY (sportName) REFERENCES sports(name));
-CREATE TABLE events (name VARCHAR(32) NOT NULL, date DATE NOT NULL, time TIME NOT NULL, place VARCHAR(32) NOT NULL, CONSTRAINT pk_event PRIMARY KEY (name,date,time,place));
-CREATE TABLE stats (name VARCHAR(32) NOT NULL PRIMARY KEY, role VARCHAR(32), sportName VARCHAR(32), FOREIGN KEY (sportName) REFERENCES sports(name));
-CREATE TABLE teams (name VARCHAR(128) NOT NULL, wins INT DEFAULT 0, username VARCHAR(16) NOT NULL, tournamentStartDate DATE NOT NULL, tournamentEndDate DATE NOT NULL, tournamentName VARCHAR(128) NOT NULL, CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName));
+CREATE TABLE Users (username VARCHAR(16) NOT NULL PRIMARY KEY, password VARCHAR(16) NOT NULL, email VARCHAR(64) NOT NULL, isAdmin BOOL NOT NULL DEFAULT 0);
+CREATE TABLE Sports (name VARCHAR(16) NOT NULL PRIMARY KEY, seasonStartDate DATE, seasonEndDate DATE);
+CREATE TABLE Athletes (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, firstName VARCHAR(16) NOT NULL, lastName VARCHAR(32) NOT NULL, picture VARCHAR(128), hometown VARCHAR(128), yearClass VARCHAR(8), sportName VARCHAR(16) NOT NULL, jerseyNumber INT, FOREIGN KEY (sportName) REFERENCES sports(name));
+CREATE TABLE Events (name VARCHAR(32) NOT NULL, date DATE NOT NULL, time TIME NOT NULL, place VARCHAR(32) NOT NULL, CONSTRAINT pk_event PRIMARY KEY (name,date,time,place));
+CREATE TABLE Stats (name VARCHAR(32) NOT NULL PRIMARY KEY, role VARCHAR(32), sportName VARCHAR(32), FOREIGN KEY (sportName) REFERENCES sports(name));
+CREATE TABLE Teams (name VARCHAR(128) NOT NULL, wins INT DEFAULT 0, username VARCHAR(16) NOT NULL, tournamentStartDate DATE NOT NULL, tournamentEndDate DATE NOT NULL, tournamentName VARCHAR(128) NOT NULL, CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName));
 //we have ID, do we need all the others in key?
 CREATE TABLE TeamRoster (
 	ID                   INT
@@ -53,12 +53,12 @@ CREATE TABLE TournamentPerformanceScoring(
 	PRIMARY KEY (TournamentStartDate, TournamentEndDate, TournamentName, StatName)
 );
 
-INSERT INTO users (username, password, email) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu'), ('gryk2', 'gryk2', 'gryk2@illinois.edu'), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu'), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu');
-INSERT INTO sports (name, seasonStartDate, seasonEndDate) VALUES ('bb', '17/2/3', '17/3/24');
-INSERT INTO athletes (firstName, lastName, sportName) VALUES ("Michael", "Jordan", "bb");
-INSERT INTO events (name, date, time, place) VALUES ('game1','27/2/17','14:00:00','State Farm Arena');
-INSERT INTO stats (name, sportName) VALUES ('rebounds', 'bb'),('field goals','bb');
-INSERT INTO teams (name, username, tournamentStartDate, tournamentEndDate, tournamentName) VALUES ('MichaelsBest','gryk2','17/2/28','17/3/6','WinnerTakeAll');
+INSERT INTO Users (username, password, email) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu'), ('gryk2', 'gryk2', 'gryk2@illinois.edu'), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu'), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu');
+INSERT INTO Sports (name, seasonStartDate, seasonEndDate) VALUES ('bb', '17/2/3', '17/3/24');
+INSERT INTO Athletes (firstName, lastName, sportName) VALUES ("Michael", "Jordan", "bb");
+INSERT INTO Events (name, date, time, place) VALUES ('game1','27/2/17','14:00:00','State Farm Arena');
+INSERT INTO Stats (name, sportName) VALUES ('rebounds', 'bb'),('field goals','bb');
+INSERT INTO Teams (name, username, tournamentStartDate, tournamentEndDate, tournamentName) VALUES ('MichaelsBest','gryk2','17/2/28','17/3/6','WinnerTakeAll');
 
 ```
 
