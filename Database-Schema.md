@@ -4,7 +4,7 @@
 USE michaelsdb;
 CREATE TABLE users (username VARCHAR(16) NOT NULL PRIMARY KEY, password VARCHAR(16) NOT NULL, email VARCHAR(64) NOT NULL, isAdmin BOOL NOT NULL DEFAULT 0);
 CREATE TABLE sports (name VARCHAR(16) NOT NULL PRIMARY KEY, seasonStartDate DATE, seasonEndDate DATE);
-CREATE TABLE athletes (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, firstName VARCHAR(16) NOT NULL, lastName VARCHAR(32) NOT NULL, picture VARCHAR(128), hometown VARCHAR(128), yearClass INT, sportName VARCHAR(16) NOT NULL, jerseyNumber INT, FOREIGN KEY (sportName) REFERENCES sports(name));
+CREATE TABLE athletes (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, firstName VARCHAR(16) NOT NULL, lastName VARCHAR(32) NOT NULL, picture VARCHAR(128), hometown VARCHAR(128), yearClass VARCHAR(8), sportName VARCHAR(16) NOT NULL, jerseyNumber INT, FOREIGN KEY (sportName) REFERENCES sports(name));
 CREATE TABLE events (name VARCHAR(32) NOT NULL, date DATE NOT NULL, time TIME NOT NULL, place VARCHAR(32) NOT NULL, CONSTRAINT pk_event PRIMARY KEY (name,date,time,place));
 CREATE TABLE stats (name VARCHAR(32) NOT NULL PRIMARY KEY, role VARCHAR(32), sportName VARCHAR(32), FOREIGN KEY (sportName) REFERENCES sports(name));
 
