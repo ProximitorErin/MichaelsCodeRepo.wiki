@@ -8,6 +8,50 @@ CREATE TABLE athletes (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, firstName VAR
 CREATE TABLE events (name VARCHAR(32) NOT NULL, date DATE NOT NULL, time TIME NOT NULL, place VARCHAR(32) NOT NULL, CONSTRAINT pk_event PRIMARY KEY (name,date,time,place));
 CREATE TABLE stats (name VARCHAR(32) NOT NULL PRIMARY KEY, role VARCHAR(32), sportName VARCHAR(32), FOREIGN KEY (sportName) REFERENCES sports(name));
 CREATE TABLE teams (name VARCHAR(128) NOT NULL, wins INT DEFAULT 0, username VARCHAR(16) NOT NULL, tournamentStartDate DATE NOT NULL, tournamentEndDate DATE NOT NULL, tournamentName VARCHAR(128) NOT NULL, CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName));
+//we have ID, do we need all the others in key?
+CREATE TABLE TeamRoster (
+	ID                   INT
+	TeamName             VARCHAR(20)
+	TournamentName       VARCHAR(20)
+	TournamentStartDate  DATE
+	TournamentEndDate    DATE
+	Sport                VARCHAR(25)
+	PRIMARY KEY (ID, TeamName, TournamentName, TournamentStartDate, TournamentEndDate, Sport)
+);
+
+//ID for shorter key?
+CREATE TABLE Tournaments (
+	Name       VARCHAR(20)
+	StartDate  DATE
+	EndDate    DATE
+	TeamSize   INT
+	TeamCount  INT
+	Username   VARCHAR(20)
+	PRIMARY KEY (Name, StartDate, EndDate)
+);
+
+//id for shorter key?
+//what should scoremetric be
+CREATE TABLE AthletePerformanceInEvent(
+	AthleteID    INT
+	AthleteName  VARCHAR(20)
+	Date         DATE
+	Time         TIME
+	Place        VARCHAR(20)
+	ScoreMetric  ?
+	PRIMARY KEY (AthleteID, AthleteName, Date, Time, Place)
+);
+
+//id for shorter key?
+//should weight be INT?
+CREATE TABLE TournamentPerformanceScoring(
+	TournamentStartDate  DATE
+	TournamentEndDate    DATE
+	TournamentName       VARCHAR(20)
+	StatName             VARCHAR(20)
+	StatWeight           INT?
+	PRIMARY KEY (TournamentStartDate, TournamentEndDate, TournamentName, StatName)
+);
 
 INSERT INTO users (username, password, email) VALUES ('derekf2', 'derekf2', 'derekf2@illinois.edu'), ('gryk2', 'gryk2', 'gryk2@illinois.edu'), ('liacopo2', 'liacopo2', 'liacopo2@illinois.edu'), ('mwalsh34', 'mwalsh34', 'mwalsh34@illinois.edu');
 INSERT INTO sports (name, seasonStartDate, seasonEndDate) VALUES ('bb', '17/2/3', '17/3/24');
