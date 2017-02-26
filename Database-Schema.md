@@ -2,11 +2,59 @@
 
 ```
 USE michaelsdb;
-CREATE TABLE Users (username VARCHAR(16) NOT NULL PRIMARY KEY, password VARCHAR(16) NOT NULL, email VARCHAR(64) NOT NULL, isAdmin BOOL NOT NULL DEFAULT 0);
-CREATE TABLE Sports (name VARCHAR(16) NOT NULL PRIMARY KEY, seasonStartDate DATE, seasonEndDate DATE);
-CREATE TABLE Athletes (id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, firstName VARCHAR(16) NOT NULL, lastName VARCHAR(32) NOT NULL, picture VARCHAR(128), hometown VARCHAR(128), yearClass VARCHAR(8), sportName VARCHAR(16) NOT NULL, jerseyNumber INT, FOREIGN KEY (sportName) REFERENCES sports(name));
-CREATE TABLE Events (name VARCHAR(32) NOT NULL, date DATE NOT NULL, time TIME NOT NULL, place VARCHAR(32) NOT NULL, CONSTRAINT pk_event PRIMARY KEY (name,date,time,place));
-CREATE TABLE Stats (name VARCHAR(32) NOT NULL PRIMARY KEY, role VARCHAR(32), sportName VARCHAR(32), FOREIGN KEY (sportName) REFERENCES sports(name));
+CREATE TABLE users (
+	username  VARCHAR(16) NOT NULL,
+	password  VARCHAR(16) NOT NULL,
+	email     VARCHAR(64) NOT NULL,
+	isAdmin   BOOL NOT NULL DEFAULT 0,
+	PRIMARY KEY (username)
+);
+
+CREATE TABLE sports (
+	name             VARCHAR(16) NOT NULL,
+	seasonStartDate  DATE,
+	seasonEndDate    DATE,
+	PRIMARY KEY (name)
+);
+
+CREATE TABLE athletes (
+	id            INT NOT NULL AUTO_INCREMENT,
+	firstName     VARCHAR(16) NOT NULL,
+	lastName      VARCHAR(32) NOT NULL,
+	picture       VARCHAR(128),
+	hometown      VARCHAR(128),
+	yearClass     VARCHAR(8),
+	sportName     VARCHAR(16) NOT NULL,
+	jerseyNumber  INT,
+	PRIMARY KEY (id),
+	FOREIGN KEY (sportName) REFERENCES sports(name)
+);
+
+CREATE TABLE events (
+	name   VARCHAR(32) NOT NULL,
+	date   DATE NOT NULL,
+	time   TIME NOT NULL,
+	place  VARCHAR(32) NOT NULL,
+	CONSTRAINT pk_event PRIMARY KEY (name,date,time,place)
+);
+
+CREATE TABLE stats (
+	name       VARCHAR(32) NOT NULL,
+	role       VARCHAR(32), 
+	sportName  VARCHAR(32),
+	PRIMARY KEY (name), 
+	FOREIGN KEY (sportName) REFERENCES sports(name)
+ );
+
+CREATE TABLE Teams (
+	name                 VARCHAR(128) NOT NULL, 
+	wins                 INT DEFAULT 0, 
+	username             VARCHAR(16) NOT NULL, 
+	tournamentStartDate  DATE NOT NULL, 
+	tournamentEndDate    DATE NOT NULL, 
+	tournamentName       VARCHAR(128) NOT NULL, 
+	CONSTRAINT pk_teams PRIMARY KEY (name, username, tournamentStartDate, tournamentEndDate, tournamentName)
+);
 
 //ID for shorter key?
 CREATE TABLE Tournaments (
