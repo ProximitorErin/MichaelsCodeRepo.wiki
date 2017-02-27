@@ -128,13 +128,11 @@ Stat(<U>Name</U>, Role, SportName)
 
 Athletes(<U>ID</U>, Hometown, Name, Picture, Year/Class, Sport, JerseyNumber)
 
-Teams(<U>Name</U>,  Wins, <U>Username</U>, <U>TournamentName</U> )
+Teams(<U>Name</U>,  Wins, <U>Username</U>, <U>TournamentName, StartDate, EndDate</U> )
 
-**Removed tournament start and end as those are in tournaments table**
+TeamRoster(<U>AthleteID, TeamName, TournamentName, StartDate, EndDate</U>, Sport)
 
-TeamRoster(<U>AthleteID, TeamName, TournamentName</U>, Sport)
-
-**clarified that ID was foreign key to athlete table.  Removed tournament start and end as those are in tournaments table**
+**clarified that ID was foreign key to athlete table.**
 
 Tournaments(<U>Name, StartDate, EndDate</U>, TeamSize, TeamCount, Username)
 
@@ -145,9 +143,7 @@ AthletePerformanceInEvent(<U>AthleteID, EventName, Date, Time, Place</U>, ScoreM
 **<color='red'>clarified that Name was not AthleteName but rather EventName as part of Event primary key.
 Added statname to performance.</color>**
 
-TournamentPerformanceScoring(<U>TournamentName, StatName</U>, StatWeight)
-
-**removed Tournament dates as those are captured in tournament table**
+TournamentPerformanceScoring(<U>TournamentName, StartDate, EndDate, StatName</U>, StatWeight)
 
 # Gryk Proposal
 
