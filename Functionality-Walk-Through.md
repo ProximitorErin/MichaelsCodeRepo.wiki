@@ -1,6 +1,6 @@
 # User enters their username and password
 1. We will pre-populate with all network ID's scraped from project Wiki w/password same as network ID's)
-1. User can also click a link to create an account by specifying a username and password
+1. User can also click a link to create an account by specifying a username and password (MG: do we still want this?)
 1. Once logged in, the users sees...
 
 ## A. 1 tab for each active tournaments of which they are a participant
