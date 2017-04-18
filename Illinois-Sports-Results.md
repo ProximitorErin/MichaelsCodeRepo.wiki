@@ -5,3 +5,5 @@ The key components for our purposes are the date, time and place.  These (along 
 [[images/Sports_01.png]]
 
 As a convention, the place is the name of the arena if available (ex. State Farm Arena) or City, ST if no arena.  If the time is TBD then we default to noon.
+
+The actual performance stats are found by following either the pdf link or the "box scores" link.  One challenge is that the box score link uses a numeric key of the Illinois database and therefore it is not obvious what the event is.  Similarly, the pdf's use a standard naming convention which differs from our ID.
