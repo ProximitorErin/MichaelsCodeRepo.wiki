@@ -3,3 +3,5 @@ The results and the upcoming schedule for Illini sports are both found on the sa
 The key components for our purposes are the date, time and place.  These (along with a name) define the primary key for the sporting event.  Date and time are listed first for each event.  The place is listed in the second column. As for the name, MG has been using the opponent's name along with a numeric suffix.  The suffix is not necessary, as all four components make up the primary key.  The suffix is for the guidance of the DBA.
 
 [[images/Sports_01.png]]
+
+As a convention, the place is the name of the arena if available (ex. State Farm Arena) or City, ST if no arena.  If the time is TBD then we default to noon.
