@@ -7,3 +7,11 @@ The key components for our purposes are the date, time and place.  These (along 
 As a convention, the place is the name of the arena if available (ex. State Farm Arena) or City, ST if no arena.  If the time is TBD then we default to noon.
 
 The actual performance stats are found by following either the pdf link or the "box scores" link.  One challenge is that the box score link uses a numeric key of the Illinois database and therefore it is not obvious what the event is.  Similarly, the pdf's use a standard naming convention which differs from our ID.
+
+[[images/Sports_02.png]]
+
+In the case shown above, the name of the event is "Washington" but the abbreviation is "Wash U".  We would need to scan based primarily on date to resolve this.
+
+[[images/Sports_03.png]]
+
+Finally, the only stats of interest to us are the ones for the Illinois team .
