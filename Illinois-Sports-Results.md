@@ -1,3 +1,5 @@
 # Sport-specific schedule and results
 The results and the upcoming schedule for Illini sports are both found on the same page (for each sport).  For instance, the men's basketball schedule/results are found at: http://www.fightingillini.com/schedule.aspx?path=mbball&
 The key components for our purposes are the date, time and place.  These (along with a name) define the primary key for the sporting event.  Date and time are listed first for each event.  The place is listed in the second column. As for the name, MG has been using the opponent's name along with a numeric suffix.  The suffix is not necessary, as all four components make up the primary key.  The suffix is for the guidance of the DBA.
+
+[[images/Sports_01.png]]
